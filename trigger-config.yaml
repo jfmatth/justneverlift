@@ -1,0 +1,24 @@
+build:
+  images:
+  - $PROJECT_ID:$COMMIT_SHA
+  options: 
+      logging: CLOUD_LOGGING_ONLY
+
+  steps:
+  - args:
+    - build
+    - -t
+    - $PROJECT_ID:$COMMIT_SHA
+    - .
+    name: gcr.io/cloud-builders/docker
+createTime: '2026-11-04T02:04:25.504970387Z'
+developerConnectEventConfig:
+  gitRepositoryLink: projects/glassy-rush-476214-j9/locations/us-central1/connections/jnl/gitRepositoryLinks/jfmatth-justneverlift
+  gitRepositoryLinkType: GITHUB
+  push:
+    branch: ^master$
+id: efbda9ad-780b-4df3-bac7-556f6a22793e
+name: jnl-trigger
+resourceName: projects/glassy-rush-476214-j9/locations/us-central1/triggers/efbda9ad-780b-4df3-bac7-556f6a22793e
+serviceAccount: projects/glassy-rush-476214-j9/serviceAccounts/254869381027-compute@developer.gserviceaccount.com
+
