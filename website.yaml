@@ -1,0 +1,11 @@
+apiVersion: kro.run/v1alpha1
+kind: HugoSite
+metadata:
+  name: justneverlift
+  namespace: websites
+spec:
+  image: ghcr.io/jfmatth/justneverlift
+  tag: v2027.01.01-1
+  hostname: justneverlift.com
+  replicas: 1
+  redirectToHttps: true
