@@ -32,19 +32,9 @@ I only update the version for the content, not the Docker or other pipeline feat
 - **master** branch will run spellcheck, build and push to registry  
 
 
-## Flux info
-If you make a change to the site, it might take up to 30m to push out, due to the timings I have in FLUX.  
-
-To force it, after you commit the changes, do the following in powershell
-```
-flux reconcile source git flux-system -n flux-system
-flux reconcile image repository justneverlift
-flux reconcile helmrelease justneverlift -n justneverlift
-```
-
-
-
 ## Major changes
+01-01-2027 - Moving to using my the new KRO
+
 01-04-2025 - Added spellcheck, very cool.  See ```buildimage.yaml``` for link to repo from action  
 01-03-2026 - Happy New Year, working on using more Mainroad features, https://github.com/Vimux/Mainroad  
 12-30-2025 - Updated for more automation with Flux, build and IMAGE:VERSION  
