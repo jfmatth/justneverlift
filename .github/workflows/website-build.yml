@@ -5,6 +5,10 @@ on:
     branches:
       - enh/kro-work
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   # spellcheck:
   #   # https://github.com/matheus23/md-spellcheck-action
@@ -17,7 +21,7 @@ jobs:
   #         files-to-exclude: "LICENSE.md" # optional
   #         words-to-ignore-file: ./words-to-ignore.txt
 
-  build:
+  build-kro:
     # needs: spellcheck
     runs-on: ubuntu-latest
 
@@ -31,7 +35,7 @@ jobs:
       # - name: Define variable
       #   id: define_version
       #   run: echo "VER=$(cat VERSION)" >> "$GITHUB_OUTPUT"
-      - name: Define image and version (KRO)
+      - name: Define image and version
         id: image
         run: |
           echo "IMAGE=$(yq -r '.spec.image' website.yaml)" >> "$GITHUB_OUTPUT"
@@ -50,5 +54,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:${{ steps.define_version.outputs.VER }}
-            ghcr.io/${{ github.repository }}:latest
+            ${{ steps.image.outputs.IMAGE }}:${{ steps.image.outputs.VER }}
+            ${{ steps.image.outputs.IMAGE }}:latest
