@@ -4,9 +4,7 @@ date: 2026-01-15T10:10:20-08:00
 draft: false
 categories: ['Racing', 'HPDE']
 tags: ['2026']
-menu:
-    main:
-        weight: 10
+
 ---
 The new season is upon us, lets know when / where we are going! Each event link takes you to NASA's page for sign-up
 

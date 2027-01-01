@@ -5,7 +5,7 @@ metadata:
   namespace: websites
 spec:
   image: ghcr.io/jfmatth/justneverlift
-  tag: v2027.01.01-1
+  tag: v2027.01.01-2
   hostname: justneverlift.com
   replicas: 1
   redirectToHttps: true
