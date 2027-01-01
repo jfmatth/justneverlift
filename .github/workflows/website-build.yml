@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - enh/kro-work
+      - master
 
 permissions:
   contents: read
